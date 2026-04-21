@@ -105,7 +105,7 @@ jobs:
 
       - name: Upload Test Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: manual-test-report-${{ inputs.browser }}-${{ inputs.test_suite }}
           path: |
@@ -115,7 +115,7 @@ jobs:
 
       - name: Upload Screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: manual-test-screenshots-${{ inputs.browser }}
           path: reports/screenshots/
@@ -123,7 +123,7 @@ jobs:
 
       - name: Upload Videos
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: manual-test-videos-${{ inputs.browser }}
           path: reports/videos/
@@ -131,7 +131,7 @@ jobs:
 
       - name: Upload Traces
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: manual-test-traces-${{ inputs.browser }}
           path: reports/traces/
