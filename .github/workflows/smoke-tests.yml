@@ -1,0 +1,74 @@
+name: Smoke Tests
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  # schedule:
+  #   # Run smoke tests every 6 hours
+  #   - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18'
+  HEADLESS: true
+
+jobs:
+  smoke-test:
+    name: Run Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Create report directories
+        run: |
+          mkdir -p reports/cucumber-report
+          mkdir -p reports/allure-results
+          mkdir -p reports/screenshots
+
+      - name: Run Smoke Tests
+        env:
+          BROWSER: chromium
+          HEADLESS: true
+        run: npm run test:smoke
+
+      - name: Generate Report
+        if: always()
+        run: npm run report
+
+      - name: Upload Smoke Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-report
+          path: reports/cucumber-report/
+          retention-days: 7
+
+      - name: Upload Screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-screenshots
+          path: reports/screenshots/
+          retention-days: 7
+
+      - name: Notify on Failure
+        if: failure()
+        run: |
+          echo "::error::Smoke tests failed! Critical functionality may be broken."
+          exit 1

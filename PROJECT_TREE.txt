@@ -1,0 +1,109 @@
+Playwright-project/
+├── 📄 Configuration Files
+│   ├── package.json                   # Dependencies and scripts
+│   ├── tsconfig.json                  # TypeScript configuration
+│   ├── playwright.config.ts           # Playwright settings
+│   ├── cucumber.js                    # Cucumber configuration
+│   ├── .env.example                   # Environment variables template
+│   ├── .gitignore                     # Git ignore patterns
+│   ├── .npmrc                         # NPM configuration
+│   └── .editorconfig                  # Editor settings
+│
+├── 📚 Documentation (2,033+ lines)
+│   ├── README.md                      # Comprehensive documentation (636 lines)
+│   ├── QUICKSTART.md                  # Quick start guide (249 lines)
+│   ├── PROJECT_STRUCTURE.md           # Architecture details (356 lines)
+│   ├── INSTALL.md                     # Installation guide (370 lines)
+│   ├── COMPLETION_SUMMARY.md          # Project overview (422 lines)
+│   └── PROJECT_TREE.txt               # This file
+│
+├── 🛠️ Scripts
+│   ├── setup.sh                       # Automated setup script
+│   └── verify-setup.sh                # Setup verification script
+│
+├── 💻 IDE Configuration
+│   └── .vscode/
+│       ├── settings.json              # VS Code settings
+│       ├── extensions.json            # Recommended extensions
+│       └── launch.json                # Debug configurations
+│
+├── 🎭 Source Code (src/)
+│   │
+│   ├── pages/                         # Page Object Model (6 files)
+│   │   ├── BasePage.ts               # Base page with common methods
+│   │   ├── HomePage.ts               # Home page object
+│   │   ├── LoginPage.ts              # Login page object
+│   │   ├── ProductPage.ts            # Product page object
+│   │   ├── CartPage.ts               # Cart page object
+│   │   └── CheckoutPage.ts           # Checkout page object
+│   │
+│   ├── step-definitions/              # Cucumber Steps (6 files)
+│   │   ├── auth-steps.ts             # Authentication steps
+│   │   ├── product-steps.ts          # Product steps
+│   │   ├── cart-steps.ts             # Cart steps
+│   │   ├── checkout-steps.ts         # Checkout steps
+│   │   ├── edge-case-steps.ts        # Edge case steps
+│   │   └── common-steps.ts           # Common reusable steps
+│   │
+│   ├── hooks/                         # Test Lifecycle (1 file)
+│   │   └── hooks.ts                  # Before/After hooks
+│   │
+│   ├── support/                       # Support Files (1 file)
+│   │   └── world.ts                  # Custom World context
+│   │
+│   └── utils/                         # Utilities (4 files)
+│       ├── logger.ts                 # Logging utility
+│       ├── report-generator.ts       # Report generation
+│       ├── test-data-reader.ts       # Test data reader
+│       └── wait-helper.ts            # Wait utilities
+│
+├── 🥒 Feature Files (features/)       # 5 features, 29 scenarios
+│   │
+│   ├── auth/
+│   │   └── login.feature             # 5 authentication scenarios
+│   │
+│   ├── product/
+│   │   └── product-search.feature    # 6 product scenarios
+│   │
+│   ├── cart/
+│   │   └── shopping-cart.feature     # 6 cart scenarios
+│   │
+│   ├── checkout/
+│   │   └── checkout.feature          # 4 checkout scenarios
+│   │
+│   └── edgeCases/
+│       └── edge-cases.feature        # 8 edge case scenarios
+│
+├── 📊 Test Data (test-data/)          # 3 JSON files
+│   ├── credentials.json               # User credentials
+│   ├── products.json                  # Product data
+│   └── checkout.json                  # Checkout data
+│
+└── 📈 Reports (reports/)              # Generated artifacts
+    ├── cucumber-report/               # Cucumber HTML reports
+    ├── allure-results/                # Allure test results
+    ├── screenshots/                   # Failure screenshots
+    ├── videos/                        # Test execution videos
+    ├── traces/                        # Playwright traces
+    └── test-execution.log             # Execution logs
+
+═══════════════════════════════════════════════════════════════
+STATISTICS
+═══════════════════════════════════════════════════════════════
+Total Files:              45
+TypeScript Files:         19
+Feature Files:            5
+Test Scenarios:           29
+Page Objects:             6
+Step Definition Files:    6
+Utility Files:            4
+Configuration Files:      8
+Documentation Files:      5
+Documentation Lines:      2,033+
+
+═══════════════════════════════════════════════════════════════
+TARGET WEBSITE
+═══════════════════════════════════════════════════════════════
+https://practicesoftwaretesting.com/
+
+═══════════════════════════════════════════════════════════════

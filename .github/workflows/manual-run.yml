@@ -1,0 +1,160 @@
+name: Manual Test Execution
+
+on:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: 'Browser to run tests on'
+        required: true
+        default: 'chromium'
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
+      test_suite:
+        description: 'Test suite to run'
+        required: true
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - regression
+          - all
+      feature_file:
+        description: 'Specific feature file (optional, e.g., features/auth/login.feature)'
+        required: false
+        type: string
+      headless:
+        description: 'Run in headless mode'
+        required: true
+        default: true
+        type: boolean
+      parallel_workers:
+        description: 'Number of parallel workers'
+        required: true
+        default: '3'
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  manual-test:
+    name: Manual Test Execution
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps ${{ inputs.browser }}
+
+      - name: Create report directories
+        run: |
+          mkdir -p reports/cucumber-report
+          mkdir -p reports/allure-results
+          mkdir -p reports/screenshots
+          mkdir -p reports/videos
+          mkdir -p reports/traces
+
+      - name: Run Specific Feature
+        if: inputs.feature_file != ''
+        env:
+          BROWSER: ${{ inputs.browser }}
+          HEADLESS: ${{ inputs.headless }}
+        run: npx cucumber-js ${{ inputs.feature_file }}
+
+      - name: Run Test Suite
+        if: inputs.feature_file == ''
+        env:
+          BROWSER: ${{ inputs.browser }}
+          HEADLESS: ${{ inputs.headless }}
+        run: |
+          if [ "${{ inputs.test_suite }}" == "smoke" ]; then
+            npm run test:smoke
+          elif [ "${{ inputs.test_suite }}" == "regression" ]; then
+            npm run test:regression
+          else
+            npm test
+          fi
+
+      - name: Generate Cucumber Report
+        if: always()
+        run: npm run report
+
+      - name: Generate Allure Report
+        if: always()
+        run: npm run allure:generate || true
+
+      - name: Upload Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-test-report-${{ inputs.browser }}-${{ inputs.test_suite }}
+          path: |
+            reports/cucumber-report/
+            reports/allure-report/
+          retention-days: 30
+
+      - name: Upload Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-test-screenshots-${{ inputs.browser }}
+          path: reports/screenshots/
+          retention-days: 14
+
+      - name: Upload Videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-test-videos-${{ inputs.browser }}
+          path: reports/videos/
+          retention-days: 14
+
+      - name: Upload Traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-test-traces-${{ inputs.browser }}
+          path: reports/traces/
+          retention-days: 14
+
+      - name: Test Summary
+        if: always()
+        run: |
+          echo "## Manual Test Execution Summary 🎯" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Configuration:" >> $GITHUB_STEP_SUMMARY
+          echo "- **Browser:** ${{ inputs.browser }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Test Suite:** ${{ inputs.test_suite }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Headless:** ${{ inputs.headless }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Parallel Workers:** ${{ inputs.parallel_workers }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ inputs.feature_file }}" != "" ]; then
+            echo "- **Feature File:** ${{ inputs.feature_file }}" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Artifacts:" >> $GITHUB_STEP_SUMMARY
+          echo "- 📊 Test Reports" >> $GITHUB_STEP_SUMMARY
+          echo "- 📸 Screenshots" >> $GITHUB_STEP_SUMMARY
+          echo "- 🎥 Videos" >> $GITHUB_STEP_SUMMARY
+          echo "- 🔍 Traces" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Check the **Artifacts** section to download reports." >> $GITHUB_STEP_SUMMARY

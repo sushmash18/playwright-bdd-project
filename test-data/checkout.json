@@ -1,0 +1,50 @@
+{
+  "valid": {
+    "billing": {
+      "firstName": "John",
+      "lastName": "Doe",
+      "address": "123 Main Street",
+      "city": "New York",
+      "state": "NY",
+      "country": "US",
+      "postcode": "10001"
+    },
+    "payment": {
+      "method": "credit-card",
+      "accountName": "John Doe",
+      "accountNumber": "4111111111111111"
+    }
+  },
+  "invalid": {
+    "billing": {
+      "firstName": "",
+      "lastName": "",
+      "address": "",
+      "city": "",
+      "state": "",
+      "country": "",
+      "postcode": ""
+    },
+    "payment": {
+      "method": "credit-card",
+      "accountName": "",
+      "accountNumber": ""
+    }
+  },
+  "partialValid": {
+    "billing": {
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "address": "",
+      "city": "Los Angeles",
+      "state": "CA",
+      "country": "US",
+      "postcode": "90001"
+    },
+    "payment": {
+      "method": "bank-transfer",
+      "accountName": "Jane Smith",
+      "accountNumber": "123456789"
+    }
+  }
+}

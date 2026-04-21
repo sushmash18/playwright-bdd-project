@@ -1,0 +1,32 @@
+{
+  "hammer": {
+    "name": "Hammer",
+    "searchTerm": "hammer",
+    "category": "hand-tools",
+    "minPrice": 10
+  },
+  "pliers": {
+    "name": "Pliers",
+    "searchTerm": "pliers",
+    "category": "pliers",
+    "minPrice": 5
+  },
+  "screwdriver": {
+    "name": "Screwdriver",
+    "searchTerm": "screwdriver",
+    "category": "hand-tools",
+    "minPrice": 3
+  },
+  "wrench": {
+    "name": "Wrench",
+    "searchTerm": "wrench",
+    "category": "hand-tools",
+    "minPrice": 8
+  },
+  "nonExistent": {
+    "name": "NonExistentProduct12345",
+    "searchTerm": "xyzabc123notfound",
+    "category": "none",
+    "minPrice": 0
+  }
+}
